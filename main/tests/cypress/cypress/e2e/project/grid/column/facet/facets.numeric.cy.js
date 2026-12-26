@@ -10,10 +10,13 @@ describe(__filename, function () {
     cy.columnActionClick('Water', ['Facet', 'Numeric facet']);
     cy.get('#refine-tabs-facets .facets-container li:first-child').contains('No numeric value present.');
 
-    cy.get('#refine-tabs-facets .facets-container li:first-child a[bind="changeButton"]').click();
+    const change = '#refine-tabs-facets .facets-container li:first-child a[bind="changeButton"]';
+    cy.get(change).should('have.attr', 'title', 'Current expression: value');
+    cy.get(change).click();
     cy.typeExpression('value.toNumber()');
     cy.get('.dialog-footer button').contains('OK').click();
     cy.get('.facet-container .facet-range-body').should('exist');
+    cy.get(change).should('have.attr', 'title', 'Current expression: grel:value.toNumber()');
   });
 
   it('Test for change button and the sliding feature in numeric facet', function () {

@@ -153,7 +153,7 @@ class RangeFacet extends Facet {
     this._elmts = DOM.bind(this._div);
 
     this._elmts.facetTitle.text(this._config.name);
-    this._elmts.changeButton.attr("title",$.i18n('core-facets/current-expression')+": " + this._config.expression).on('click',function() {
+    this._elmts.changeButton.attr("title",$.i18n('core-facets/current-exp')+": " + this._config.expression).on('click',function() {
       self._elmts.expressionDiv.slideToggle(100, function() {
         if (self._elmts.expressionDiv.css("display") != "none") {
           self._editExpression();
@@ -379,6 +379,7 @@ class RangeFacet extends Facet {
               if (expr != self._config.expression) {
                 self._config.expression = expr;
                 self._elmts.expressionDiv.text(self._config.expression);
+                self._elmts.changeButton.attr("title", $.i18n('core-facets/current-exp') + ": " + self._config.expression);
 
                 self.reset();
                 self._from = null;
